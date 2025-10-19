@@ -2,6 +2,7 @@ package com.mexiti.cronoapp.model
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "cronos")
@@ -13,4 +14,12 @@ data class Cronos(
     @ColumnInfo(name = "crono")
     val crono:Long
 )
+/*
+@Entity(tableName = "oficina")
+data class oficina(
+    @PrimaryKey(autoGenerate = true)
+    val id:Long=0,
+    @ColumnInfo(name="title")
+    val title:String,
+)*/
 

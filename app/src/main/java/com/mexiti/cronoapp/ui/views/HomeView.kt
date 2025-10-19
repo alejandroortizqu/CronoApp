@@ -33,77 +33,59 @@ import me.saket.swipe.SwipeableActionsBox
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeView(navController: NavController, dataVM:DataViewModel){
+fun HomeView(navController: NavController, dataVM: DataViewModel) {
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(title = { MainTitle(title = stringResource(id = R.string.app_name)) },
+            CenterAlignedTopAppBar(
+                title = { MainTitle(title = stringResource(id = R.string.app_name)) },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 )
             )
-
         },
         floatingActionButton = {
-            FloatButton {
-                navController.navigate("AddView")
-
-            }
+            FloatButton { navController.navigate("AddView") }
         }
     ) {
-            ContentHomeView( it = it, navController, dataVM )
+        ContentHomeView(it = it, navController = navController, dataVM = dataVM)
     }
 }
 
 @Composable
-fun ContentHomeView(it: PaddingValues,
-                    navController: NavController,
-                    dataVM: DataViewModel
-){
-    Column(
-        modifier = Modifier.padding(it)
-    ) {
+fun ContentHomeView(
+    it: PaddingValues,
+    navController: NavController,
+    dataVM: DataViewModel
+) {
+    Column(modifier = Modifier.padding(it)) {
         val dataList by dataVM.cronoList.collectAsState()
-        LazyColumn{
-            /*
-       Show a collection about timing
-        */
 
-            items(dataList){
-               item ->
+        LazyColumn {
+            items(dataList) { item ->
                 val delete = SwipeAction(
                     icon = rememberVectorPainter(image = Icons.Default.Delete),
                     background = Color.Red,
-                    onSwipe = {
-                        dataVM.deleteCrono(item)
-                    }
+                    onSwipe = { dataVM.deleteCrono(item) }
                 )
+
                 SwipeableActionsBox(
                     startActions = listOf(delete),
                     swipeThreshold = 150.dp
                 ) {
-                    CronCard(title = item.title,
+                    CronCard(
+                        title = item.title,
                         crono = formatTiempo(time = item.crono)
                     ) {
                         navController.navigate("EditView/${item.id}")
                     }
-
                 }
             }
-
-
-
-
-
         }
-
     }
-
 }
-
-
 
 @Preview
 @Composable
-fun HomeViewPreview(){
-   // HomeView()
+fun HomeViewPreview() {
+    // HomeView(...) // requiere navController y dataVM
 }

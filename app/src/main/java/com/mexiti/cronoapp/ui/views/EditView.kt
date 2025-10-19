@@ -38,11 +38,12 @@ import com.mexiti.cronoapp.viewmodel.DataViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EditView(navController: NavController,
-             cronometroVM:CronometroViewModel,
-             dataVM:DataViewModel,
-             id:Long
-             ){
+fun EditView(
+    navController: NavController,
+    cronometroVM: CronometroViewModel,
+    dataVM: DataViewModel,
+    id: Long
+) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -51,33 +52,35 @@ fun EditView(navController: NavController,
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
                 navigationIcon = {
-                    MainIconButton(
-                        icon = Icons.Default.ArrowBack
-                    ) {
+                    MainIconButton(icon = Icons.Default.ArrowBack) {
                         navController.popBackStack()
                     }
                 }
             )
         }
     ) {
-
-            ContentEditView(it = it, navController, cronometroVM,dataVM,id)
+        ContentEditView(
+            it = it, navController = navController,
+            cronometroVM = cronometroVM, dataVM = dataVM, id = id
+        )
     }
-
 }
 
 @Composable
-fun ContentEditView(it: PaddingValues,
-                    navController: NavController,
-                    cronometroVM: CronometroViewModel,
-                    dataVM: DataViewModel,
-                    id: Long) {
+fun ContentEditView(
+    it: PaddingValues,
+    navController: NavController,
+    cronometroVM: CronometroViewModel,
+    dataVM: DataViewModel,
+    id: Long
+) {
     val state = cronometroVM.state
-    LaunchedEffect(key1 = state.cronometroActivo ){
-            cronometroVM.cronos()
+
+    LaunchedEffect(key1 = state.cronometroActivo) {
+        cronometroVM.cronos()
     }
 
-    LaunchedEffect(key1 = Unit){
+    LaunchedEffect(key1 = Unit) {
         cronometroVM.getCronoById(id)
     }
 
@@ -88,46 +91,50 @@ fun ContentEditView(it: PaddingValues,
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = formatTiempo(time = cronometroVM.time),
+        Text(
+            text = formatTiempo(time = cronometroVM.time),
             fontSize = 50.sp,
             fontWeight = FontWeight.Bold
         )
-        Row( horizontalArrangement = Arrangement.Center,
+
+        Row(
+            horizontalArrangement = Arrangement.Center,
             modifier = Modifier.padding(vertical = 16.dp)
-            )
-        {
-            CircleButton(icon = painterResource(id = R.drawable.play_arrow_24),
+        ) {
+            CircleButton(
+                icon = painterResource(id = R.drawable.play_arrow_24),
                 enabled = !state.cronometroActivo
-            ) {
-                cronometroVM.iniciar()
-            }
-            CircleButton(icon = painterResource(id = R.drawable.pause_24),
+            ) { cronometroVM.iniciar() }
+
+            CircleButton(
+                icon = painterResource(id = R.drawable.pause_24),
                 enabled = state.cronometroActivo
-                ) {
-                cronometroVM.pausar()
-            }
+            ) { cronometroVM.pausar() }
         }
-        MainTextField(value = state.title,
-            onValueChange = {cronometroVM.onValue(it)},
-            label = "Title")
-        Button(onClick = {
-            dataVM.updateCrono(
-                Cronos(id = id,
-                    title = state.title,
-                    crono = cronometroVM.time
+
+        MainTextField(
+            value = state.title,
+            onValueChange = { cronometroVM.onValue(it) },
+            label = "Title"
+        )
+
+        Button(
+            onClick = {
+                dataVM.updateCrono(
+                    Cronos(
+                        id = id,
+                        title = state.title,
+                        crono = cronometroVM.time
                     )
-            )
-            navController.popBackStack()
-        }) {
+                )
+                navController.popBackStack()
+            }
+        ) {
             Text(text = "Guardar Cambios")
         }
 
-        DisposableEffect(Unit){
-            onDispose {
-                cronometroVM.detener()
-            }
+        DisposableEffect(Unit) {
+            onDispose { cronometroVM.detener() }
         }
-
     }
-
 }
